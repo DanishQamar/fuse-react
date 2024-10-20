@@ -12,7 +12,6 @@ import { alpha } from '@mui/system/colorManipulator';
 import Tooltip from '@mui/material/Tooltip';
 import clsx from 'clsx';
 import Popover, { PopoverProps } from '@mui/material/Popover/Popover';
-import { Partial } from 'react-spring';
 import useUser from '@auth/useUser';
 
 type UserMenuProps = {
@@ -160,16 +159,16 @@ function UserMenu(props: UserMenuProps) {
 						</MenuItem>
 					</>
 				) : (
-						<MenuItem
-							onClick={() => {
-								signOut();
-							}}
-						>
-							<ListItemIcon className="min-w-36">
-								<FuseSvgIcon>heroicons-outline:arrow-right-on-rectangle</FuseSvgIcon>
-							</ListItemIcon>
-							<ListItemText primary="Sign out" />
-						</MenuItem>
+					<MenuItem
+						onClick={() => {
+							signOut();
+						}}
+					>
+						<ListItemIcon className="min-w-36">
+							<FuseSvgIcon>heroicons-outline:arrow-right-on-rectangle</FuseSvgIcon>
+						</ListItemIcon>
+						<ListItemText primary="Sign out" />
+					</MenuItem>
 				)}
 			</Popover>
 		</>
