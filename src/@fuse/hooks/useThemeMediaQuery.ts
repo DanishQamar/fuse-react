@@ -18,7 +18,11 @@ function useThemeMediaQuery(themeCallbackFunc: (theme: Theme) => string) {
 	 *
 	 */
 	function getMatches(q: string) {
-		return window.matchMedia(q).matches;
+		if (typeof window !== 'undefined') {
+			return window.matchMedia(q).matches;
+		}
+
+		return false;
 	}
 
 	const [matches, setMatches] = useState(getMatches(query));

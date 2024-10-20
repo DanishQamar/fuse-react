@@ -32,7 +32,7 @@ function FuseExample(props: FuseExampleProps) {
 	}
 
 	return (
-		<Card className={clsx(className, 'shadow')}>
+		<Card className={clsx(className, 'shadow not-prose')}>
 			<Box
 				sx={{
 					backgroundColor: (theme) =>
@@ -82,7 +82,6 @@ function FuseExample(props: FuseExampleProps) {
 							<FuseHighlight
 								component="pre"
 								className="language-javascript w-full"
-								sx={{ borderRadius: '0!important' }}
 							>
 								{raw}
 							</FuseHighlight>
