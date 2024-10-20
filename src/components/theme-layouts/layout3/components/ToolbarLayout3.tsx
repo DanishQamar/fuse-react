@@ -6,7 +6,6 @@ import { memo } from 'react';
 import NavbarToggleButton from 'src/components/theme-layouts/components/navbar/NavbarToggleButton';
 import { useToolbarTheme } from '@fuse/core/FuseSettings/hooks/fuseThemeHooks';
 import { useFuseLayoutSettings } from '@fuse/core/FuseLayout/FuseLayout';
-import NotificationPanelToggleButton from '@/app/(control-panel)/apps/notifications/NotificationPanelToggleButton';
 import AdjustFontSize from '../../components/AdjustFontSize';
 import FullScreenToggle from '../../components/FullScreenToggle';
 import LanguageSwitcher from '../../components/LanguageSwitcher';
@@ -61,7 +60,6 @@ function ToolbarLayout3(props: ToolbarLayout3Props) {
 						<AdjustFontSize />
 						<FullScreenToggle />
 						<QuickPanelToggleButton />
-						<NotificationPanelToggleButton />
 						{!isMobile && (
 							<UserMenu
 								className="border border-solid"

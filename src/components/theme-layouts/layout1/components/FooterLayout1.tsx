@@ -3,7 +3,6 @@ import { ThemeProvider } from '@mui/material/styles';
 import Toolbar from '@mui/material/Toolbar';
 import { memo } from 'react';
 import clsx from 'clsx';
-import DemoLayoutFooterContent from 'src/components/theme-layouts/components/DemoLayoutFooterContent';
 import { useFooterTheme } from '@fuse/core/FuseSettings/hooks/fuseThemeHooks';
 
 type FooterLayout1Props = { className?: string };
@@ -31,7 +30,7 @@ function FooterLayout1(props: FooterLayout1Props) {
 				elevation={0}
 			>
 				<Toolbar className="min-h-48 md:min-h-64 px-8 sm:px-12 py-0 flex items-center overflow-x-auto">
-					<DemoLayoutFooterContent />
+					Footer
 				</Toolbar>
 			</AppBar>
 		</ThemeProvider>

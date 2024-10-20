@@ -1,7 +1,7 @@
 import { redirect } from 'next/navigation';
 
 function MainPage() {
-	redirect(`/dashboards/project`);
+	redirect(`/example`);
 	return null;
 }
 
