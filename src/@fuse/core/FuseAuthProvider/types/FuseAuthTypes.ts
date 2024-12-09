@@ -7,12 +7,12 @@ export type FuseAuthProviderMethods = {
 	updateUser: (U: PartialDeep<FuseAuthUser>) => Promise<Response>;
 };
 
-export type FuseAuthProviderComponentType = React.ForwardRefExoticComponent<
-	React.PropsWithChildren<{
-		onAuthStateChanged?: (T: FuseAuthProviderState) => void;
-	}> &
-		React.RefAttributes<FuseAuthProviderMethods>
->;
+export type FuseAuthProviderComponentProps = React.PropsWithChildren<{
+	onAuthStateChanged?: (T: FuseAuthProviderState) => void;
+}> &
+	React.RefAttributes<FuseAuthProviderMethods>;
+
+export type FuseAuthProviderComponentType = React.ForwardRefExoticComponent<FuseAuthProviderComponentProps>;
 
 export type FuseAuthProviderState<T = Record<string, unknown>> = {
 	authStatus: 'configuring' | 'authenticated' | 'unauthenticated';
@@ -22,5 +22,7 @@ export type FuseAuthProviderState<T = Record<string, unknown>> = {
 
 export type FuseAuthProviderType = {
 	name: string;
-	Provider: FuseAuthProviderComponentType;
+	Provider:
+		| React.ComponentType<FuseAuthProviderComponentProps>
+		| React.ForwardRefExoticComponent<FuseAuthProviderComponentProps>;
 };

@@ -1,7 +1,7 @@
 import _ from 'lodash';
 import * as colors from '@mui/material/colors';
 import { FuseSettingsConfigType } from '@fuse/core/FuseSettings/FuseSettings';
-import { RouteObject } from 'react-router-dom';
+import { RouteObject } from 'react-router';
 import { User } from '@auth/user';
 import { DeepPartial } from 'react-hook-form';
 import { PartialDeep } from 'type-fest';
@@ -128,9 +128,7 @@ class FuseUtils {
 			return Boolean(value && typeof value === 'object' && !Array.isArray(value) && typeof value !== 'function');
 		}
 
-		for (let i = 0; i < propArray.length; i += 1) {
-			const prop = propArray[i];
-
+		for (const prop of propArray) {
 			const value = itemObj[prop];
 
 			if (typeof value === 'string') {
@@ -330,7 +328,7 @@ class FuseUtils {
 
 		const randomColor = mainColors[Math.floor(Math.random() * mainColors.length)];
 
-		return (colors as { [key: string]: Color })[randomColor][hue];
+		return (colors as Record<string, Color>)[randomColor][hue];
 	}
 
 	/**

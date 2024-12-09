@@ -1,41 +1,21 @@
-import React, {
-	useEffect,
-	useCallback,
-	forwardRef,
-	useImperativeHandle,
-	useState,
-	createContext,
-	useMemo
-} from 'react';
+import { useEffect, useCallback, useImperativeHandle, useState, useMemo } from 'react';
 import { Amplify } from 'aws-amplify';
 import { Authenticator, useAuthenticator } from '@aws-amplify/ui-react';
 import '@aws-amplify/ui-react/styles.css';
 import { fetchUserAttributes } from '@aws-amplify/auth';
 import { User } from '@auth/user';
 import { PartialDeep } from 'type-fest';
-import { FuseAuthProviderComponentType, FuseAuthProviderState } from '@fuse/core/FuseAuthProvider/types/FuseAuthTypes';
+import { FuseAuthProviderComponentProps, FuseAuthProviderState } from '@fuse/core/FuseAuthProvider/types/FuseAuthTypes';
 import { authCreateDbUser, authGetDbUserByEmail, authUpdateDbUser } from '@auth/authApi';
 import awsAuthConfig from './awsAuthConfig';
+import AWSAuthContext, { AWSAuthContextType } from './AWSAuthContext';
 
 // Configure Amplify
 Amplify.configure(awsAuthConfig);
 
-export type AWSAuthContextType = FuseAuthProviderState & {
-	updateUser: (U: User) => Promise<Response>;
-	signOut?: () => Promise<void>;
-};
+function AWSAuthProviderContent(props: FuseAuthProviderComponentProps) {
+	const { children, onAuthStateChanged, ref } = props;
 
-const defaultAuthContext: AWSAuthContextType = {
-	authStatus: 'configuring',
-	isAuthenticated: false,
-	user: null,
-	updateUser: null,
-	signOut: null
-};
-
-export const AWSAuthContext = createContext<AWSAuthContextType>(defaultAuthContext);
-
-const AWSAuthProviderContent: FuseAuthProviderComponentType = forwardRef(({ children, onAuthStateChanged }, ref) => {
 	const { user: _awsUser, signOut, authStatus: awsAuthStatus } = useAuthenticator();
 
 	/**
@@ -72,6 +52,8 @@ const AWSAuthProviderContent: FuseAuthProviderComponentType = forwardRef(({ chil
 				const userResponse = await authGetDbUserByEmail(userAttributes.email);
 				userDbData = (await userResponse.json()) as User;
 			} catch (error) {
+				console.error(error);
+
 				// If user data does not exist in db, create a new user record
 				const newUserResponse = await authCreateDbUser({
 					email: userAttributes.email,
@@ -150,13 +132,15 @@ const AWSAuthProviderContent: FuseAuthProviderComponentType = forwardRef(({ chil
 			signOut: handleSignOut,
 			updateUser
 		}),
-		[authState, handleSignOut]
+		[authState, handleSignOut, updateUser]
 	);
 
-	return <AWSAuthContext.Provider value={authContextValue}>{children}</AWSAuthContext.Provider>;
-});
+	return <AWSAuthContext value={authContextValue}>{children}</AWSAuthContext>;
+}
 
-const AWSAuthProvider: FuseAuthProviderComponentType = forwardRef(({ children, onAuthStateChanged }, ref) => {
+function AWSAuthProvider(props: FuseAuthProviderComponentProps) {
+	const { children, onAuthStateChanged, ref } = props;
+
 	return (
 		<Authenticator.Provider>
 			<AWSAuthProviderContent
@@ -167,6 +151,6 @@ const AWSAuthProvider: FuseAuthProviderComponentType = forwardRef(({ children, o
 			</AWSAuthProviderContent>
 		</Authenticator.Provider>
 	);
-});
+}
 
 export default AWSAuthProvider;
