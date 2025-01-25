@@ -26,7 +26,7 @@ function FooterLayout3(props: FooterLayout3Props) {
 				style={{ backgroundColor: footerTheme.palette.background.paper }}
 			>
 				<Toolbar className="container flex min-h-12 items-center overflow-x-auto px-2 py-0 sm:px-3 md:min-h-16 lg:px-5">
-                    Footer
+					Footer
 				</Toolbar>
 			</AppBar>
 		</ThemeProvider>
