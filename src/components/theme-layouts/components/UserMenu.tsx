@@ -164,7 +164,7 @@ function UserMenu(props: UserMenuProps) {
 							signOut();
 						}}
 					>
-							<ListItemIcon className="min-w-9">
+						<ListItemIcon className="min-w-9">
 							<FuseSvgIcon>heroicons-outline:arrow-right-on-rectangle</FuseSvgIcon>
 						</ListItemIcon>
 						<ListItemText primary="Sign out" />
