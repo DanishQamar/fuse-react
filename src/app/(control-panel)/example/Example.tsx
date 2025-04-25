@@ -5,10 +5,10 @@ import { styled } from '@mui/material/styles';
 
 const Root = styled(FusePageSimple)(({ theme }) => ({
 	'& .FusePageSimple-header': {
-		backgroundColor: theme.palette.background.paper,
+		backgroundColor: theme.vars.palette.background.paper,
 		borderBottomWidth: 1,
 		borderStyle: 'solid',
-		borderColor: theme.palette.divider
+		borderColor: theme.vars.palette.divider
 	},
 	'& .FusePageSimple-content': {},
 	'& .FusePageSimple-sidebarHeader': {},
