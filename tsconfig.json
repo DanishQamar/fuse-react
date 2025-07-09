@@ -2,7 +2,7 @@
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {
-     "@auth/*": [
+      "@auth/*": [
         "./src/@auth/*"
       ],
       "@i18n": [
@@ -51,8 +51,6 @@
     "incremental": true
   },
   "exclude": [
-    "src/app/(public)/documentation/material-ui-components/components/**/*",
-    "src/app/(public)/documentation/material-ui-components/doc/**/*",
     "node_modules"
   ],
   "include": [
@@ -62,5 +60,5 @@
     "tailwind.config.ts",
     "vite.config.mts",
     "vite-env.d.ts"
-  ],
+  ]
 }

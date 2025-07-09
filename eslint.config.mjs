@@ -19,8 +19,6 @@ const compat = new FlatCompat({
 export default tseslint.config({
     files: ['**/*.ts', '**/*.tsx'],
     ignores: [
-        '**/app/(public)/documentation/material-ui-components/components/**',
-        '**/app/(public)/documentation/material-ui-components/doc/**',
         '**/utils/node-scripts/fuse-react-message.js',
         '**/components/tiptap/**'
     ],
@@ -82,7 +80,8 @@ export default tseslint.config({
                 "tabWidth": 4,
                 "trailingComma": "none",
                 "useTabs": true,
-                "singleAttributePerLine": true
+                "singleAttributePerLine": true,
+                "plugins": ["prettier-plugin-tailwindcss"]
             }
         ],
         "quotes": [
