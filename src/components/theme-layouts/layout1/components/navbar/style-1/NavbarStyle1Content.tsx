@@ -4,9 +4,7 @@ import clsx from 'clsx';
 import { memo } from 'react';
 import Navigation from 'src/components/theme-layouts/components/navigation/Navigation';
 import UserMenu from 'src/components/theme-layouts/components/UserMenu';
-import { Divider } from '@mui/material';
 import Logo from '../../../../components/Logo';
-import GoToDocBox from '@/components/theme-layouts/components/GoToDocBox';
 
 const Root = styled('div')(({ theme }) => ({
 	backgroundColor: theme.vars.palette.background.default,
@@ -47,7 +45,7 @@ function NavbarStyle1Content(props: NavbarStyle1ContentProps) {
 
 	return (
 		<Root className={clsx('flex h-full flex-auto flex-col overflow-hidden', className)}>
-			<div className="flex h-12 shrink-0 flex-row items-center px-3 md:h-18">
+			<div className="flex h-12 shrink-0 flex-row items-center px-5 md:h-16">
 				<Logo />
 			</div>
 
@@ -56,21 +54,9 @@ function NavbarStyle1Content(props: NavbarStyle1ContentProps) {
 				option={{ suppressScrollX: true, wheelPropagation: false }}
 			>
 				<Navigation layout="vertical" />
-
-				<div className="shrink-0 flex items-center justify-center py-12 opacity-10">
-					<img
-						className="w-full max-w-16"
-						src="/assets/images/logo/logo.svg"
-						alt="footer logo"
-					/>
-				</div>
 			</StyledContent>
 
-			<GoToDocBox className="mx-3 my-4" />
-
-			<Divider />
-
-			<div className="p-1 md:p-4 w-full">
+			<div className="flex flex-col gap-3 p-3">
 				<UserMenu className="w-full" />
 			</div>
 		</Root>

@@ -17,7 +17,7 @@ const navigationConfig: FuseNavItemType[] = [
 		title: 'Example',
 		translate: 'EXAMPLE',
 		type: 'item',
-		icon: 'heroicons-outline:star',
+		icon: 'lucide:star',
 		url: 'example'
 	}
 ];
