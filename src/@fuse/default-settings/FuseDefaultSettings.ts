@@ -789,6 +789,9 @@ export const defaultThemeOptions: DefaultThemeOptions = {
 			}
 		},
 		MuiMenu: {
+			defaultProps: {
+				disableScrollLock: true
+			},
 			styleOverrides: {
 				paper: {
 					padding: `0 ${spacing(4)}`, // 0px 4px
