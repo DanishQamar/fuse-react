@@ -3,7 +3,7 @@ import AuthGuardRedirect from '@auth/AuthGuardRedirect';
 
 function Layout({ children }) {
 	return (
-		<AuthGuardRedirect auth={['admin']}>
+		<AuthGuardRedirect auth={['admin', 'superadmin']}>
 			<MainLayout>{children}</MainLayout>
 		</AuthGuardRedirect>
 	);

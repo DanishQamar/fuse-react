@@ -5,17 +5,17 @@ const authRoles = {
 	/**
 	 * The admin role grants access to users with the 'admin' role.
 	 */
-	admin: ['admin'],
+	admin: ['admin', 'superadmin'],
 
 	/**
 	 * The staff role grants access to users with the 'admin' or 'staff' role.
 	 */
-	staff: ['admin', 'staff'],
+	staff: ['admin', 'staff', 'superadmin'],
 
 	/**
 	 * The user role grants access to users with the 'admin', 'staff', or 'user' role.
 	 */
-	user: ['admin', 'staff', 'user'],
+	user: ['admin', 'staff', 'user', 'superadmin'],
 
 	/**
 	 * The onlyGuest role grants access to unauthenticated users.

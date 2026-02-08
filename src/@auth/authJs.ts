@@ -14,27 +14,44 @@ import { authGetDbUserByEmail, authCreateDbUser } from './authApi';
 const storage = createStorage({
 	driver: process.env.VERCEL
 		? vercelKVDriver({
-				url: process.env.AUTH_KV_REST_API_URL,
-				token: process.env.AUTH_KV_REST_API_TOKEN,
-				env: false
-			})
+			url: process.env.AUTH_KV_REST_API_URL,
+			token: process.env.AUTH_KV_REST_API_TOKEN,
+			env: false
+		})
 		: memoryDriver()
 });
 
 export const providers: Provider[] = [
 	Credentials({
-		authorize(formInput) {
-			/**
-			 * !! This is just for demonstration purposes
-			 * You can create your own validation logic here
-			 * !! Do not use this in production
-			 */
-
+		async authorize(formInput) {
 			/**
 			 * Sign in
 			 */
 			if (formInput.formType === 'signin') {
-				if (formInput.password === '' || formInput.email !== 'admin@fusetheme.com') {
+				try {
+					const response = await fetch('https://api.zekatech.in/api/v1/auth/login', {
+						method: 'POST',
+						headers: {
+							'Content-Type': 'application/json'
+						},
+						body: JSON.stringify({
+							username: formInput.email,
+							password: formInput.password
+						})
+					});
+
+					const data = await response.json();
+
+					if (!response.ok) {
+						return null;
+					}
+
+					return {
+						email: formInput.email as string,
+						accessToken: data.token
+					};
+				} catch (error) {
+					console.error('Login error:', error);
 					return null;
 				}
 			}
@@ -85,6 +102,10 @@ const config = {
 				return { ...token, accessToken: account.access_token };
 			}
 
+			if (user && 'accessToken' in user) {
+				token.accessToken = user.accessToken;
+			}
+
 			return token;
 		},
 		async session({ session, token }) {
@@ -92,7 +113,40 @@ const config = {
 				session.accessToken = token.accessToken;
 			}
 
-			if (session) {
+			if (session && session.accessToken) {
+				try {
+					/**
+					 * Get the session user from external API
+					 */
+					const response = await fetch('https://api.zekatech.in/api/v1/auth/me', {
+						headers: {
+							Authorization: `Bearer ${session.accessToken}`
+						}
+					});
+
+					if (!response.ok) {
+						throw new Error('Failed to fetch user profile');
+					}
+
+					const data = await response.json();
+					const externalUser = data.user;
+
+					session.db = {
+						id: String(externalUser.id),
+						displayName: externalUser.username,
+						email: externalUser.email,
+						role: [externalUser.role],
+						photoURL: externalUser.profile?.photoURL || ''
+					};
+
+					return session;
+				} catch (error) {
+					console.error('Error fetching external user data:', error);
+					// Fallback or handle error
+				}
+			}
+
+			if (session && session.user?.email) {
 				try {
 					/**
 					 * Get the session user from database
